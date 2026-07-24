@@ -107,3 +107,12 @@ CREATE INDEX IF NOT EXISTS idx_movements_product ON stock_movements(product_id);
 CREATE INDEX IF NOT EXISTS idx_movements_date ON stock_movements(date);
 CREATE INDEX IF NOT EXISTS idx_forecasts_product ON forecasts(product_id);
 CREATE INDEX IF NOT EXISTS idx_proposals_status ON replenishment_proposals(status);
+
+-- Disable RLS for Express Backend queries
+ALTER TABLE users DISABLE ROW LEVEL SECURITY;
+ALTER TABLE products DISABLE ROW LEVEL SECURITY;
+ALTER TABLE stock_movements DISABLE ROW LEVEL SECURITY;
+ALTER TABLE forecasts DISABLE ROW LEVEL SECURITY;
+ALTER TABLE replenishment_proposals DISABLE ROW LEVEL SECURITY;
+ALTER TABLE scenarios DISABLE ROW LEVEL SECURITY;
+ALTER TABLE decision_audit_logs DISABLE ROW LEVEL SECURITY;
