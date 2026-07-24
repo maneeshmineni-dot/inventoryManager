@@ -5,36 +5,39 @@ async function seedData() {
   console.log('🌱 Checking and seeding initial inventory data...');
 
   try {
+    // Create default users if not present
+    const existingPlanner = await dbAdapter.users.findByEmail('planner@inventory.com');
+    if (!existingPlanner) {
+      const salt = await bcrypt.genSalt(10);
+      const password_hash = await bcrypt.hash('password123', salt);
+
+      await dbAdapter.users.create({
+        id: 'usr_planner_1',
+        name: 'Sarah Connor (Inventory Manager)',
+        email: 'planner@inventory.com',
+        password_hash,
+        role: 'planner',
+        location: 'Central Fulfillment Center'
+      });
+
+      await dbAdapter.users.create({
+        id: 'usr_approver_1',
+        name: 'Marcus Vance (Supply Chain Director)',
+        email: 'approver@inventory.com',
+        password_hash,
+        role: 'approver',
+        location: 'Global Ops'
+      });
+
+      console.log('✅ Demo Users created (planner@inventory.com & approver@inventory.com / password123)');
+    }
+
     // Check if products already exist
     const existingProducts = await dbAdapter.products.findAll();
     if (existingProducts.length > 0) {
-      console.log(`ℹ️ Database already contains ${existingProducts.length} products. Skipping initial seed.`);
+      console.log(`ℹ️ Database already contains ${existingProducts.length} products. Skipping product seed.`);
       return;
     }
-
-    // Create default users
-    const salt = await bcrypt.genSalt(10);
-    const password_hash = await bcrypt.hash('password123', salt);
-
-    await dbAdapter.users.create({
-      id: 'usr_planner_1',
-      name: 'Sarah Connor (Inventory Manager)',
-      email: 'planner@inventory.com',
-      password_hash,
-      role: 'planner',
-      location: 'Central Fulfillment Center'
-    });
-
-    await dbAdapter.users.create({
-      id: 'usr_approver_1',
-      name: 'Marcus Vance (Supply Chain Director)',
-      email: 'approver@inventory.com',
-      password_hash,
-      role: 'approver',
-      location: 'Global Ops'
-    });
-
-    console.log('✅ Demo Users created (planner@inventory.com & approver@inventory.com / password123)');
 
     // Demo Products
     const demoProducts = [
