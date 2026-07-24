@@ -5,7 +5,7 @@
 
 -- 1. Users Table
 CREATE TABLE IF NOT EXISTS users (
-  id UUID PRIMARY KEY DEFAULT gen_random_policy(),
+  id TEXT PRIMARY KEY,
   name TEXT NOT NULL,
   email TEXT UNIQUE NOT NULL,
   password_hash TEXT NOT NULL,
@@ -91,7 +91,7 @@ CREATE TABLE IF NOT EXISTS scenarios (
 -- 7. Decision Audit Logs Table
 CREATE TABLE IF NOT EXISTS decision_audit_logs (
   id TEXT PRIMARY KEY,
-  user_id UUID,
+  user_id TEXT,
   user_name TEXT,
   action TEXT NOT NULL,
   entity_type TEXT NOT NULL,
