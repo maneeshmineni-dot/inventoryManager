@@ -22,7 +22,11 @@ export default function Login() {
       await login(email, password);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed. Please check credentials.');
+      const msg = err.response?.data?.error || 
+        (err.message === 'Network Error' || !err.response 
+          ? 'Unable to connect to backend server. Please verify VITE_API_URL on Vercel and check Render backend status.' 
+          : 'Login failed. Please check credentials.');
+      setError(msg);
     } finally {
       setSubmitting(false);
     }

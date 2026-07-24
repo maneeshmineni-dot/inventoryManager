@@ -27,7 +27,11 @@ export default function Register() {
       await register(formData);
       navigate('/');
     } catch (err) {
-      setError(err.response?.data?.error || 'Registration failed.');
+      const msg = err.response?.data?.error || 
+        (err.message === 'Network Error' || !err.response 
+          ? 'Unable to connect to backend server. Please verify VITE_API_URL on Vercel and check Render backend status.' 
+          : 'Registration failed.');
+      setError(msg);
     } finally {
       setSubmitting(false);
     }
