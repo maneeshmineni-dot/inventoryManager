@@ -4,6 +4,51 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply bg-[#EBF0F6] text-[#1E293B] font-sans antialiased min-h-screen selection:bg-[#6366F1] selection:text-white;
+    background-image: 
+      radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.7) 0%, transparent 40%),
+      radial-gradient(circle at 10% 90%, rgba(166, 180, 200, 0.15) 0%, transparent 40%);
   }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-[#1E293B];
+  }
+}
+
+/* Gradient Text Emphasis matching target design */
+.gradient-text-indigo {
+  background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom Soft Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #EBF0F6;
+  box-shadow: inset 3px 3px 6px rgba(166, 180, 200, 0.5), inset -3px -3px 6px rgba(255, 255, 255, 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #EBF0F6;
+  box-shadow: 3px 3px 6px rgba(166, 180, 200, 0.5), -3px -3px 6px rgba(255, 255, 255, 0.8);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #DCE3ED;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-float {
+  animation: float 3.5s ease-in-out infinite;
 }

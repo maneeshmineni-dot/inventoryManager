@@ -1,78 +1,175 @@
-# CareerPilot AI - Real-Time AI Interview Preparation Coach
+# AI-Powered Inventory Demand Forecasting Assistant
 
-CareerPilot AI helps undergraduate students and entry-level developers prepare for technical interviews.
+A production-grade, full-stack Generative AI application built with **React.js**, **Node.js (Express)**, **Supabase (PostgreSQL)**, and **Google Gemini 2.5 API** designed to help business managers monitor stock position, explain demand drivers, simulate risk scenarios, and automate replenishment planning.
 
-## What Was Built
-A full-stack application built with:
-- **Frontend**: React.js, Vite, Tailwind CSS, React Router.
-- **Backend**: Node.js, Express.js, `@google/genai` for Gemini API, Zod for validation.
-- **Database & Auth**: Supabase PostgreSQL, Row Level Security (RLS), Supabase Auth.
-- **Realtime**: Supabase Realtime for live status updates during the interview.
+---
 
-## Important Files Created
-- `supabase/migrations/01_initial_schema.sql` - Complete database schema with RLS policies.
-- `server/src/services/geminiService.ts` - All Gemini API integration logic with specific AI prompts.
-- `server/src/controllers/interviewController.ts` - Orchestrates the interview logic, answer evaluation, and async task processing.
-- `client/src/pages/LiveInterviewPage.tsx` - Realtime integration and dynamic UI for taking the interview.
-- `client/src/pages/FinalReportPage.tsx` - Renders the detailed AI-generated feedback report.
-- `client/src/pages/StudyPlanPage.tsx` - Displays the AI-generated 7-day study plan.
+## 🌟 Key Features
 
-## Setup & Running Locally
+### 1. 🛡️ Inventory Manager Access & Authentication
+- User registration, login, and profile management with **bcrypt** password hashing and **JSON Web Tokens (JWT)**.
+- Role-based authorization (`planner`, `approver`, `admin`) with assigned fulfillment locations.
+- Protected inventory dashboard and profile page.
 
-### 1. Database Setup (Supabase)
-1. Create a new project on [Supabase](https://supabase.com).
-2. Go to the SQL Editor in Supabase and run the migration script located at `supabase/migrations/01_initial_schema.sql`.
-3. Obtain your Project URL, `anon` public API key, and `service_role` secret key from the Project Settings -> API page.
+### 2. 📊 Demand Forecasting & Replenishment Workflow
+- Comprehensive product catalog management with parameters: SKU, category, supplier, unit cost, price, lead time days, warehouse location, minimum stock, reorder point, target stock, safety stock, and current stock.
+- Import and record 30-day stock movements (sales, returns, restocks, promotions, and seasonal events).
+- Automatic inventory status classification: **Fast-moving**, **Slow-moving**, **Critical Low-stock**, **Reorder Triggered**, **Overstocked Risk**, and **Obsolete items**.
+- AI Demand Forecast generator powered by **Google Gemini API**:
+  - Calculates daily run-rate velocity, projects horizon demand, and predicts stockout dates.
+  - Formulates replenishment proposals (suggested order quantity, recommended order date, estimated purchase cost).
+  - Approver decision workflow: **Approve**, **Edit Quantity**, or **Reject** replenishment proposals.
+  - Formulates Gemini AI forecast assumptions, anomaly observations, planner clarification questions, and step-by-step action plans.
 
-### 2. Environment Variables
-You need `.env` files in both `client/` and `server/` directories. Example templates are provided as `.env.example`.
+### 3. 🧪 Forecast Scenario Stress Simulator
+- Interactive scenario simulator for stress-testing inventory positions:
+  - **Stockout Risk**: Sudden demand spike (+10% to +200%).
+  - **Overstock Risk**: Market demand slump (-10% to -80%).
+  - **Seasonal Peak**: Holiday sales / promotional surge.
+  - **Supply Chain Delay**: Supplier lead time delays (+3 to +45 days).
+- Evaluates simulated days to stockout, financial risk exposure ($), stress test risk rating (`CRITICAL`, `HIGH`, `MODERATE`), and recommended mitigation strategies.
 
-**`client/.env.local`**:
+### 4. 📁 Search, Filter, Export & Audit Logs
+- Real-time search across products, SKUs, forecasts, and order records.
+- Filter by category, warehouse, and risk level.
+- **Export CSV** inventory catalog reports.
+- **Export JSON** forecast audit trail and replenishment decision archives.
+
+---
+
+## 🏗️ Technology Stack
+
+- **Frontend**: React.js (Vite), React Router v6, Tailwind CSS, Lucide Icons, Recharts (visual data charts).
+- **Backend**: Node.js, Express.js, JWT, bcryptjs, Zod validation.
+- **Database**: **Supabase (PostgreSQL)** with embedded pure-JS fallback for instant local execution.
+- **Generative AI**: **Google Gemini API** (`@google/generative-ai`) invoked exclusively from the backend.
+
+---
+
+## 📁 Repository Structure
+
 ```
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-VITE_API_BASE_URL=http://localhost:5000
+d:\workshop\
+├── server/
+│   ├── src/
+│   │   ├── index.js               # Express server entry point
+│   │   ├── config/
+│   │   │   ├── db.js              # Supabase PostgreSQL client & local fallback
+│   │   │   └── supabase.js
+│   │   ├── database/
+│   │   │   ├── supabase_schema.sql # Supabase PostgreSQL migration script
+│   │   │   ├── dbAdapter.js       # Query adapter for Supabase & local store
+│   │   │   └── seed_data.js       # Seed dataset (demo users, products, movements)
+│   │   ├── middleware/
+│   │   │   ├── auth.js            # JWT verification & role middleware
+│   │   │   └── errorHandler.js    # Centralized error handler
+│   │   ├── routes/
+│   │   │   ├── auth.js            # /api/auth (register, login, me)
+│   │   │   ├── products.js        # /api/products (CRUD, movements)
+│   │   │   ├── forecasts.js       # /api/forecasts (generate AI forecast, decisions)
+│   │   │   ├── scenarios.js       # /api/scenarios (stress simulator)
+│   │   │   └── dashboard.js       # /api/dashboard (stats, AI executive summary)
+│   │   └── services/
+│   │       └── geminiService.js   # Google Gemini 2.5 API integration
+│   ├── .env.example
+│   └── package.json
+├── client/
+│   ├── src/
+│   │   ├── components/            # Navbar, Sidebar, KPICard, ProtectedRoute
+│   │   ├── context/               # AuthContext.jsx
+│   │   ├── pages/                 # Login, Register, Dashboard, ProductsPage, ForecastPage, ScenarioPage, HistoryPage, ProfilePage
+│   │   ├── services/              # API Axios client
+│   │   ├── App.jsx
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── index.html
+│   ├── vite.config.js
+│   └── package.json
+├── package.json                   # Root package runner
+└── README.md
 ```
 
-**`server/.env`**:
+---
+
+## 🚀 Quick Start Guide
+
+### 1. Prerequisites
+- **Node.js**: v18.x or higher
+- **npm**: v9.x or higher
+
+### 2. Environment Configuration
+Copy `.env.example` in `server/` to `server/.env`:
+
+```bash
+cd server
+cp .env.example .env
 ```
+
+Edit `server/.env`:
+```env
 PORT=5000
-SUPABASE_URL=your_supabase_project_url
-SUPABASE_ANON_KEY=your_supabase_anon_key
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
-GEMINI_API_KEY=your_gemini_api_key
-CLIENT_URL=http://localhost:5173
+JWT_SECRET=super_secret_jwt_key_inventory_2026
+SUPABASE_URL=https://your-supabase-project.supabase.co
+SUPABASE_ANON_KEY=your-supabase-anon-key
+GEMINI_API_KEY=your-gemini-api-key
 ```
 
-### 3. Running the Backend
+*Note: If `SUPABASE_URL` or `GEMINI_API_KEY` are left empty, the application automatically uses its pure-JS fallback engine so all features remain 100% interactive out of the box!*
+
+### 3. Database Migration (Supabase)
+To set up tables in Supabase:
+1. Open your **Supabase Dashboard** -> **SQL Editor**.
+2. Copy and execute the SQL script located at `server/src/database/supabase_schema.sql`.
+
+### 4. Install Dependencies & Run
+
+#### Option A: Run concurrently from root
+```bash
+# Install root, backend, and frontend packages
+npm run dev
+```
+
+#### Option B: Run individually
+**Backend**:
 ```bash
 cd server
 npm install
-npx tsx src/server.ts
+npm run dev
 ```
+*Backend listens on http://localhost:5000*
 
-### 4. Running the Frontend
+**Frontend**:
 ```bash
 cd client
 npm install
 npm run dev
 ```
+*Frontend opens on http://localhost:5173*
 
-## Testing Steps
-1. Navigate to `http://localhost:5173`.
-2. Register a new student account.
-3. Complete the onboarding profile setup.
-4. Click "Start New Interview" from the Dashboard.
-5. Answer the AI-generated questions in real-time.
-6. Once finished, view the final comprehensive report.
-7. Generate a 7-day study plan from the "Study Plans" page.
+---
 
-## Deployment Steps
-- **Database**: Supabase handles hosting the PostgreSQL database automatically.
-- **Backend (Node.js)**: Can be deployed to platforms like Render, Heroku, or Railway. Set all backend environment variables.
-- **Frontend (React)**: Can be deployed to Vercel, Netlify, or Cloudflare Pages. Set all `VITE_` prefix environment variables.
+## 🔑 Demo Login Credentials
 
-## Remaining Limitations
-- Async processing for AI generation uses simple fire-and-forget in Node.js instead of a robust job queue like BullMQ.
-- Email verification in Supabase is assumed to be disabled for ease of testing.
-- UI components (Button/Input) are basic styled components.
+The system seeds default accounts upon first boot:
+
+| Role | Email | Password | Access |
+|---|---|---|---|
+| **Inventory Manager** | `planner@inventory.com` | `password123` | Forecast generation, stock movements, product parameters |
+| **Supply Chain Director** | `approver@inventory.com` | `password123` | Proposal approval/rejection, scenario stress tests |
+
+---
+
+## 🤖 Gemini Generative AI Integration Details
+
+The **Google Gemini API** (`@google/generative-ai`) is called strictly from the Node.js Express backend (`server/src/services/geminiService.js`). 
+
+### Key AI Functions:
+1. **`generateDemandForecast`**: Analyzes multi-dimensional product metrics (current stock, min/max reorder levels, supplier lead time, historical 30-day run rate) to produce structured JSON demand forecasts, stockout dates, planner questions, and replenishment PO recommendations.
+2. **`generateScenarioAnalysis`**: Evaluates financial exposure and stockout time under simulated demand surges, sales slumps, or supplier delays.
+3. **`generateInventoryPositionSummary`**: Generates executive takeaways across the full portfolio for high-level decision makers.
+
+---
+
+## 📜 License
+
+MIT License - Developed for AI-Powered Inventory Demand Forecasting.
