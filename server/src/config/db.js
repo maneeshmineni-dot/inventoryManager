@@ -3,14 +3,14 @@ const path = require('path');
 const fs = require('fs');
 
 const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_KEY;
+const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SERVICE_KEY || process.env.SUPABASE_ANON_KEY || process.env.SUPABASE_KEY;
 
 let supabase = null;
 let isSupabaseConfigured = false;
 
-if (supabaseUrl && supabaseAnonKey && supabaseUrl.includes('supabase.co')) {
+if (supabaseUrl && supabaseKey && supabaseUrl.includes('supabase.co')) {
   try {
-    supabase = createClient(supabaseUrl, supabaseAnonKey);
+    supabase = createClient(supabaseUrl, supabaseKey);
     isSupabaseConfigured = true;
     console.log('✅ Supabase Client initialized successfully.');
   } catch (err) {
