@@ -50,7 +50,7 @@ async function generateDemandForecast({ product, movements, timePeriodDays = 30,
 
   if (genAI) {
     try {
-      const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash' });
+      const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-3.8-flash' });
       const prompt = `
 You are an expert Supply Chain & Demand Forecasting AI Assistant. Analyze the following inventory data and return valid JSON ONLY with no markdown codeblock tags.
 
@@ -176,7 +176,7 @@ async function generateScenarioAnalysis({ product, scenarioType, parameters }) {
 
   if (genAI) {
     try {
-      const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash' });
+      const model = genAI.getGenerativeModel({ model: process.env.GEMINI_MODEL || 'gemini-3.8-flash' });
       const prompt = `
 Analyze scenario simulation for SKU: ${product.sku} (${product.name}).
 Scenario Type: ${scenarioType}
